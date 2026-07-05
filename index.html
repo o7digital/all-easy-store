@@ -618,50 +618,51 @@
       cursor: pointer;
     }
     .shop-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .store-card {
       display: flex;
       flex-direction: column;
       min-width: 0;
       background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 24px;
+      border: 1px solid #e4e4e4;
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: .22s ease;
+      transition: border-color .2s ease;
     }
-    .store-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgba(56,42,26,.12); }
+    .store-card:hover { border-color: #222; }
+    .store-media { position: relative; margin: 18px 18px 0; overflow: hidden; background: #fafafa; }
     .store-image {
       display: block;
       aspect-ratio: 1 / 1;
-      margin: 12px;
-      border-radius: 18px;
-      background: #f7f7f7 center / contain no-repeat;
+      background: #fafafa center / contain no-repeat;
     }
-    .store-info { display: flex; flex: 1; flex-direction: column; padding: 4px 17px 18px; }
-    .store-category { color: var(--orange-2); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .store-title {
-      display: -webkit-box;
-      min-height: 66px;
-      margin: 7px 0 12px;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      font-size: 17px;
-      line-height: 1.28;
-    }
-    .store-price { margin: auto 0 15px; font-family: "Sora"; font-size: 22px; font-weight: 800; }
-    .store-link {
+    .store-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      border-radius: 14px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 900;
+      background: rgba(20,20,20,.25);
+      opacity: 0;
+      transition: opacity .2s ease;
     }
-    .store-link:hover { background: var(--orange-2); }
+    .store-card:hover .store-overlay { opacity: 1; }
+    .store-overlay span { padding: 14px 22px; background: #202020; color: #fff; font-weight: 900; }
+    .store-info { display: flex; flex: 1; flex-direction: column; padding: 20px 18px 22px; text-align: center; }
+    .store-category { color: #929292; font-size: 13px; font-weight: 750; text-transform: uppercase; }
+    .store-title {
+      display: -webkit-box;
+      min-height: 72px;
+      margin: 0 0 14px;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      font-size: 18px;
+      line-height: 1.28;
+    }
+    .store-price { margin: 14px 0 8px; font-family: "Sora"; font-size: 21px; font-weight: 800; }
+    .store-rating { color: #111; font-size: 19px; letter-spacing: 2px; }
+    .store-share { margin-top: 12px; color: #555; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .store-share span { display: inline-flex; margin-left: 4px; border: 1px solid #ddd; border-radius: 50%; width: 27px; height: 27px; align-items: center; justify-content: center; }
     .shop-status {
       grid-column: 1 / -1;
       padding: 32px;
@@ -671,6 +672,29 @@
       text-align: center;
       font-weight: 800;
     }
+
+    .product-detail { display: none; padding: 58px 0 80px; background: #fff; min-height: 75vh; }
+    .product-detail.active { display: block; }
+    .detail-back { display: inline-block; margin-bottom: 28px; color: var(--muted); font-weight: 800; }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 58px; align-items: start; }
+    .detail-gallery { display: grid; grid-template-columns: 76px 1fr; gap: 18px; }
+    .detail-thumbs { display: flex; flex-direction: column; gap: 10px; }
+    .detail-thumb { aspect-ratio: 1; border: 1px solid #ddd; background: #fff center / contain no-repeat; cursor: pointer; }
+    .detail-thumb.active { border-color: #222; }
+    .detail-main-image { width: 100%; aspect-ratio: 1; background: #fafafa center / contain no-repeat; }
+    .detail-info h1 { margin: 0 0 16px; font-size: clamp(30px, 4vw, 46px); line-height: 1.12; }
+    .detail-rating { color: #e8a400; font-size: 20px; }
+    .detail-rating span { color: #555; margin-left: 8px; font-size: 14px; font-weight: 700; }
+    .detail-description { margin: 28px 0 20px; color: #666; line-height: 1.65; font-weight: 600; }
+    .detail-price { margin: 0 0 28px; font-family: "Sora"; font-size: 30px; font-weight: 800; }
+    .detail-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 24px 0; }
+    .detail-option b { display: block; margin-bottom: 10px; }
+    .detail-values { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-value { padding: 10px 13px; border: 1px solid #ddd; background: #fff; font-weight: 750; }
+    .detail-actions { display: flex; gap: 16px; margin-top: 30px; }
+    .detail-actions button, .detail-actions a { min-height: 54px; padding: 0 28px; border: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; cursor: pointer; }
+    .detail-add { background: #202020; color: #fff; }
+    .detail-whatsapp { background: var(--orange); color: #fff; }
 
     .trust-grid {
       display: grid;
@@ -796,6 +820,7 @@
       .side-column { grid-template-columns: 1fr 1fr; }
       .category-row { grid-template-columns: repeat(3, 1fr); }
       .product-grid, .store-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .detail-grid { grid-template-columns: 1fr; }
       .bottom-cta { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -875,6 +900,11 @@
       .product-grid, .store-grid, .trust-grid { grid-template-columns: 1fr; }
       .shop-toolbar { align-items: stretch; flex-direction: column; }
       .shop-sort { width: 100%; }
+      .detail-gallery { grid-template-columns: 1fr; }
+      .detail-thumbs { order: 2; flex-direction: row; overflow-x: auto; }
+      .detail-thumb { width: 64px; flex: 0 0 64px; }
+      .detail-options { grid-template-columns: 1fr; }
+      .detail-actions { flex-direction: column; }
       .bottom-cta { padding: 24px; border-radius: 26px; }
       .footer-grid { grid-template-columns: 1fr; padding-bottom: 76px; }
       .mobile-sticky { display: grid; }
@@ -936,6 +966,29 @@
       </div>
     </nav>
   </header>
+
+  <section class="product-detail" id="productDetail" aria-live="polite">
+    <div class="wrap">
+      <a class="detail-back" href="/index.html#tienda">← Volver a la tienda</a>
+      <div class="detail-grid">
+        <div class="detail-gallery">
+          <div class="detail-thumbs" id="detailThumbs"></div>
+          <div class="detail-main-image" id="detailMainImage"></div>
+        </div>
+        <div class="detail-info">
+          <h1 id="detailTitle">Cargando producto…</h1>
+          <div class="detail-rating" id="detailRating"></div>
+          <p class="detail-description" id="detailDescription"></p>
+          <div class="detail-price" id="detailPrice"></div>
+          <div class="detail-options" id="detailOptions"></div>
+          <div class="detail-actions">
+            <button class="detail-add" id="detailAdd" type="button">Agregar al carrito</button>
+            <a class="detail-whatsapp" id="detailWhatsapp" target="_blank" rel="noreferrer">Comprar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main>
     <section class="hero">
@@ -1410,11 +1463,17 @@
       const card = document.createElement('article');
       card.className = 'store-card';
 
-      const imageLink = document.createElement('a');
+      const productUrl = `/index.html?product=${product.id}`;
+      const media = document.createElement('a');
+      media.className = 'store-media';
+      media.href = productUrl;
+      const imageLink = document.createElement('span');
       imageLink.className = 'store-image';
-      imageLink.href = product.permalink;
-      imageLink.setAttribute('aria-label', `Ver ${product.name}`);
       imageLink.style.backgroundImage = product.images[0] ? `url("${product.images[0].src}")` : 'none';
+      const overlay = document.createElement('span');
+      overlay.className = 'store-overlay';
+      overlay.innerHTML = '<span>Ver producto</span>';
+      media.append(imageLink, overlay);
 
       const info = document.createElement('div');
       info.className = 'store-info';
@@ -1424,17 +1483,88 @@
       const title = document.createElement('h3');
       title.className = 'store-title';
       title.textContent = product.name;
+      const titleLink = document.createElement('a');
+      titleLink.href = productUrl;
+      titleLink.append(title);
       const price = document.createElement('div');
       price.className = 'store-price';
       price.textContent = `${formatPrice(product)} MXN`;
-      const link = document.createElement('a');
-      link.className = 'store-link';
-      link.href = product.permalink;
-      link.textContent = 'Ver producto';
+      const rating = document.createElement('div');
+      rating.className = 'store-rating';
+      rating.textContent = '★★★★★';
+      const share = document.createElement('div');
+      share.className = 'store-share';
+      share.innerHTML = 'Compartir: <span>X</span><span>FB</span><span>WA</span>';
 
-      info.append(category, title, price, link);
-      card.append(imageLink, info);
+      info.append(titleLink, category, price, rating, share);
+      card.append(media, info);
       return card;
+    }
+
+    function plainText(html) {
+      const documentFragment = new DOMParser().parseFromString(html || '', 'text/html');
+      return documentFragment.body.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function renderProductDetail(product) {
+      document.querySelector('main').hidden = true;
+      document.querySelector('footer').hidden = true;
+      document.querySelector('.mobile-sticky').hidden = true;
+      document.querySelector('#productDetail').classList.add('active');
+      document.title = `${product.name} | All Easy Store`;
+
+      document.querySelector('#detailTitle').textContent = product.name;
+      document.querySelector('#detailPrice').textContent = `${formatPrice(product)} MXN`;
+      const description = plainText(product.short_description || product.description);
+      document.querySelector('#detailDescription').textContent = description.slice(0, 520) || 'Producto disponible en All Easy Store México.';
+      document.querySelector('#detailRating').innerHTML = `★★★★★ <span>(${product.review_count || 0} reseñas)</span>`;
+
+      const mainImage = document.querySelector('#detailMainImage');
+      const thumbs = document.querySelector('#detailThumbs');
+      thumbs.replaceChildren();
+      product.images.slice(0, 6).forEach((image, index) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = `detail-thumb${index === 0 ? ' active' : ''}`;
+        thumb.style.backgroundImage = `url("${image.thumbnail || image.src}")`;
+        thumb.setAttribute('aria-label', `Imagen ${index + 1}`);
+        thumb.addEventListener('click', () => {
+          mainImage.style.backgroundImage = `url("${image.src}")`;
+          thumbs.querySelectorAll('.detail-thumb').forEach(item => item.classList.remove('active'));
+          thumb.classList.add('active');
+        });
+        thumbs.append(thumb);
+      });
+      if (product.images[0]) mainImage.style.backgroundImage = `url("${product.images[0].src}")`;
+
+      const options = document.querySelector('#detailOptions');
+      options.replaceChildren();
+      product.attributes.slice(0, 4).forEach(attribute => {
+        const group = document.createElement('div');
+        group.className = 'detail-option';
+        const label = document.createElement('b');
+        label.textContent = attribute.name;
+        const values = document.createElement('div');
+        values.className = 'detail-values';
+        attribute.terms.slice(0, 12).forEach(term => {
+          const value = document.createElement('span');
+          value.className = 'detail-value';
+          value.textContent = term.name;
+          values.append(value);
+        });
+        group.append(label, values);
+        options.append(group);
+      });
+
+      document.querySelector('#detailAdd').addEventListener('click', () => {
+        cart += 1;
+        cartCount.textContent = cart;
+        cartCountMobile.textContent = cart;
+        cartCountMenu.textContent = cart;
+        document.querySelector('#detailAdd').textContent = 'Agregado al carrito';
+      });
+      const message = encodeURIComponent(`Hola, quiero comprar: ${product.name} (${formatPrice(product)} MXN)`);
+      document.querySelector('#detailWhatsapp').href = `https://wa.me/525500000000?text=${message}`;
     }
 
     function renderStore() {
@@ -1491,6 +1621,13 @@
         const response = await fetch(STORE_API);
         if (!response.ok) throw new Error(`WooCommerce respondió ${response.status}`);
         storeProducts = await response.json();
+        const productId = new URLSearchParams(window.location.search).get('product');
+        if (productId) {
+          const product = storeProducts.find(item => String(item.id) === productId);
+          if (product) renderProductDetail(product);
+          else window.location.replace('/index.html#tienda');
+          return;
+        }
         renderCategories();
         renderStore();
       } catch (error) {
