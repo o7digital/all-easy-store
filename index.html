@@ -426,7 +426,7 @@
     .support-card p { color: rgba(255,255,255,.78); }
     .support-card .btn { background: #fff; color: var(--blue); }
 
-    .section { padding: 36px 0; }
+    .section { padding: 36px 0; scroll-margin-top: 128px; }
     .section-head {
       display: flex;
       align-items: end;
@@ -453,7 +453,7 @@
 
     .category-row {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 14px;
     }
     .category {
@@ -582,6 +582,96 @@
     }
     .buy:hover { background: var(--orange-2); }
 
+    .shop-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .shop-count { color: var(--muted); font-weight: 800; }
+    .shop-sort {
+      min-height: 46px;
+      min-width: 190px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 14px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 800;
+    }
+    .shop-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .shop-chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 0 17px;
+      background: #fff;
+      color: #40474f;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .shop-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .store-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: .22s ease;
+    }
+    .store-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgba(56,42,26,.12); }
+    .store-image {
+      display: block;
+      aspect-ratio: 1 / 1;
+      margin: 12px;
+      border-radius: 18px;
+      background: #f7f7f7 center / contain no-repeat;
+    }
+    .store-info { display: flex; flex: 1; flex-direction: column; padding: 4px 17px 18px; }
+    .store-category { color: var(--orange-2); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+    .store-title {
+      display: -webkit-box;
+      min-height: 66px;
+      margin: 7px 0 12px;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      font-size: 17px;
+      line-height: 1.28;
+    }
+    .store-price { margin: auto 0 15px; font-family: "Sora"; font-size: 22px; font-weight: 800; }
+    .store-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+    }
+    .store-link:hover { background: var(--orange-2); }
+    .shop-status {
+      grid-column: 1 / -1;
+      padding: 32px;
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 800;
+    }
+
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -705,7 +795,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .side-column { grid-template-columns: 1fr 1fr; }
       .category-row { grid-template-columns: repeat(3, 1fr); }
-      .product-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid, .store-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
       .bottom-cta { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -782,7 +872,9 @@
       .side-column { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; align-items: start; }
       .category-row { grid-template-columns: repeat(2, 1fr); }
-      .product-grid, .trust-grid { grid-template-columns: 1fr; }
+      .product-grid, .store-grid, .trust-grid { grid-template-columns: 1fr; }
+      .shop-toolbar { align-items: stretch; flex-direction: column; }
+      .shop-sort { width: 100%; }
       .bottom-cta { padding: 24px; border-radius: 26px; }
       .footer-grid { grid-template-columns: 1fr; padding-bottom: 76px; }
       .mobile-sticky { display: grid; }
@@ -829,10 +921,12 @@
     <nav class="navline" id="primaryNav">
       <div class="wrap">
         <a class="hot" href="#ofertas">Ofertas</a>
+        <a href="#tienda">Tienda</a>
         <a href="#categorias">Hogar</a>
         <a href="#categorias">Tecnología</a>
         <a href="#categorias">Belleza</a>
         <a href="#categorias">Auto y viaje</a>
+        <a href="#mascotas">Mascotas</a>
         <a href="#confianza">Envíos</a>
         <a href="#confianza">Pago seguro</a>
         <div class="mobile-menu-actions">
@@ -979,11 +1073,41 @@
             <b>Auto y viaje</b>
             <span>Accesorios prácticos</span>
           </article>
+          <article class="category" id="mascotas">
+            <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=80');"></div>
+            <b>Mascotas</b>
+            <span>Cuidado y accesorios</span>
+          </article>
           <article class="category">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Ofertas</b>
             <span>Promos de temporada</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tienda">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Tienda</h2>
+            <p class="section-text">Todos nuestros productos, conectados directamente con WooCommerce y con precios en MXN.</p>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="shop-count" id="shopCount">Cargando productos…</div>
+          <select class="shop-sort" id="shopSort" aria-label="Ordenar productos">
+            <option value="recent">Más recientes</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="name">Nombre</option>
+          </select>
+        </div>
+        <div class="shop-categories" id="shopCategories" aria-label="Categorías de productos"></div>
+        <div class="store-grid" id="storeGrid" aria-live="polite">
+          <div class="shop-status">Conectando con la tienda…</div>
         </div>
       </div>
     </section>
@@ -1157,6 +1281,7 @@
       </div>
       <div>
         <h4>Tienda</h4>
+        <a href="#tienda">Todos los productos</a>
         <a href="#ofertas">Ofertas</a>
         <a href="#categorias">Categorías</a>
         <a href="#">Nuevos productos</a>
@@ -1261,10 +1386,129 @@
       link.addEventListener('click', closeMenu);
     });
 
+    const STORE_API = '/api/products';
+    const storeGrid = document.querySelector('#storeGrid');
+    const shopCount = document.querySelector('#shopCount');
+    const shopCategories = document.querySelector('#shopCategories');
+    const shopSort = document.querySelector('#shopSort');
+    const searchInput = document.querySelector('#search');
+    let storeProducts = [];
+    let activeCategory = 'all';
+
+    function productPrice(product) {
+      return Number(product.prices.price) / (10 ** product.prices.currency_minor_unit);
+    }
+
+    function formatPrice(product) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: product.prices.currency_code || 'MXN'
+      }).format(productPrice(product));
+    }
+
+    function createStoreCard(product) {
+      const card = document.createElement('article');
+      card.className = 'store-card';
+
+      const imageLink = document.createElement('a');
+      imageLink.className = 'store-image';
+      imageLink.href = product.permalink;
+      imageLink.setAttribute('aria-label', `Ver ${product.name}`);
+      imageLink.style.backgroundImage = product.images[0] ? `url("${product.images[0].src}")` : 'none';
+
+      const info = document.createElement('div');
+      info.className = 'store-info';
+      const category = document.createElement('span');
+      category.className = 'store-category';
+      category.textContent = product.categories[0]?.name || 'Tienda';
+      const title = document.createElement('h3');
+      title.className = 'store-title';
+      title.textContent = product.name;
+      const price = document.createElement('div');
+      price.className = 'store-price';
+      price.textContent = `${formatPrice(product)} MXN`;
+      const link = document.createElement('a');
+      link.className = 'store-link';
+      link.href = product.permalink;
+      link.textContent = 'Ver producto';
+
+      info.append(category, title, price, link);
+      card.append(imageLink, info);
+      return card;
+    }
+
+    function renderStore() {
+      const term = searchInput.value.trim().toLocaleLowerCase('es');
+      const products = storeProducts.filter(product => {
+        const inCategory = activeCategory === 'all' || product.categories.some(category => category.slug === activeCategory);
+        const searchable = `${product.name} ${product.categories.map(category => category.name).join(' ')}`.toLocaleLowerCase('es');
+        return inCategory && searchable.includes(term);
+      });
+
+      products.sort((a, b) => {
+        if (shopSort.value === 'price-asc') return productPrice(a) - productPrice(b);
+        if (shopSort.value === 'price-desc') return productPrice(b) - productPrice(a);
+        if (shopSort.value === 'name') return a.name.localeCompare(b.name, 'es');
+        return b.id - a.id;
+      });
+
+      shopCount.textContent = `Mostrando ${products.length} de ${storeProducts.length} productos`;
+      storeGrid.replaceChildren();
+      if (!products.length) {
+        const empty = document.createElement('div');
+        empty.className = 'shop-status';
+        empty.textContent = 'No encontramos productos para esta búsqueda.';
+        storeGrid.append(empty);
+        return;
+      }
+      storeGrid.append(...products.map(createStoreCard));
+    }
+
+    function renderCategories() {
+      const counts = new Map();
+      storeProducts.forEach(product => product.categories.forEach(category => {
+        const current = counts.get(category.slug) || { name: category.name, count: 0 };
+        current.count += 1;
+        counts.set(category.slug, current);
+      }));
+      const categories = [['all', { name: 'Todos', count: storeProducts.length }], ...counts.entries()];
+      shopCategories.replaceChildren(...categories.map(([slug, item]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `shop-chip${slug === activeCategory ? ' active' : ''}`;
+        button.textContent = `${item.name} (${item.count})`;
+        button.addEventListener('click', () => {
+          activeCategory = slug;
+          renderCategories();
+          renderStore();
+        });
+        return button;
+      }));
+    }
+
+    async function loadStore() {
+      try {
+        const response = await fetch(STORE_API);
+        if (!response.ok) throw new Error(`WooCommerce respondió ${response.status}`);
+        storeProducts = await response.json();
+        renderCategories();
+        renderStore();
+      } catch (error) {
+        shopCount.textContent = 'Catálogo no disponible';
+        storeGrid.innerHTML = '<div class="shop-status">No pudimos cargar la tienda. Inténtalo de nuevo en unos minutos.</div>';
+        console.error('Error al cargar WooCommerce:', error);
+      }
+    }
+
+    shopSort.addEventListener('change', renderStore);
+    searchInput.addEventListener('input', renderStore);
+    loadStore();
+
     document.querySelector('.search').addEventListener('submit', event => {
       event.preventDefault();
       closeMenu();
-      document.querySelector('#ofertas').scrollIntoView({ behavior: 'smooth' });
+      renderStore();
+      document.querySelector('#tienda').scrollIntoView({ behavior: 'smooth' });
     });
   </script>
 </body>

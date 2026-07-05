@@ -8,12 +8,20 @@
     {
       "src": "public/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "api/products.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
     {
       "src": "/public/(.*)",
       "dest": "/public/$1"
+    },
+    {
+      "src": "/api/products",
+      "dest": "/api/products.js"
     },
     {
       "src": "/(.*)",
