@@ -801,11 +801,13 @@
     .footer-legal a { display: inline; margin: 0; }
 
     .privacy-notice {
+      display: none;
       background: #fffaf2;
       color: var(--ink);
       padding: 56px 0 72px;
       scroll-margin-top: 132px;
     }
+    .privacy-notice.active { display: block; }
     .privacy-panel {
       max-width: 980px;
       padding: 34px;
@@ -839,6 +841,32 @@
       font-weight: 800;
       margin-bottom: 22px;
     }
+    .privacy-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      color: #0b70e0;
+      font-weight: 850;
+    }
+    .privacy-fab {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      color: #fff;
+      background: #087df1;
+      box-shadow: 0 12px 30px rgba(8, 125, 241, .3);
+      font-weight: 850;
+    }
+    .privacy-fab:hover { background: #066ed6; }
+    .privacy-fab-icon { font-size: 18px; line-height: 1; }
 
     .mobile-sticky {
       display: none;
@@ -963,6 +991,8 @@
       .footer-grid { grid-template-columns: 1fr; padding-bottom: 76px; }
       .footer-legal { flex-direction: column; margin-top: 0; }
       .mobile-sticky { display: grid; }
+      .privacy-fab { left: 12px; bottom: 82px; }
+      body.privacy-view .privacy-fab { bottom: 12px; }
       .slider-ui {
         left: 16px;
         right: 16px;
@@ -983,7 +1013,7 @@
 
   <header class="header">
     <div class="wrap header-main">
-      <a class="brand" href="#">
+      <a class="brand" href="/index.html">
         <img class="brand-logo header-logo" src="public/logo.jpeg" alt="All Easy Store" />
         <span>ALL EASY STORE</span>
       </a>
@@ -1199,7 +1229,7 @@
   <footer id="confianza">
     <div class="wrap footer-grid">
       <div>
-        <a class="brand footer-brand" href="#">
+        <a class="brand footer-brand" href="/index.html">
           <img class="brand-logo" src="public/logo.jpeg" alt="All Easy Store" />
           <span>ALL EASY STORE</span>
         </a>
@@ -1212,29 +1242,30 @@
       </div>
       <div>
         <h4>Explorar</h4>
-        <a href="#">Inicio</a>
-        <a href="#tienda">Todos los productos</a>
-        <a href="#tienda">Tienda</a>
-        <a href="#categorias">Categorías</a>
-        <a href="#mascotas">Mascotas</a>
+        <a href="/index.html">Inicio</a>
+        <a href="/index.html#tienda">Todos los productos</a>
+        <a href="/index.html#tienda">Tienda</a>
+        <a href="/index.html#categorias">Categorías</a>
+        <a href="/index.html?category=pets-accesories#tienda">Mascotas</a>
       </div>
       <div>
         <h4>Compra</h4>
         <p>Pago seguro y precios sincronizados con WooCommerce.</p>
-        <a href="#tienda">Ver productos disponibles</a>
-        <a href="#tienda">Ver tienda</a>
-        <a href="#categorias">Explorar categorías</a>
+        <a href="/index.html#tienda">Ver productos disponibles</a>
+        <a href="/index.html#tienda">Ver tienda</a>
+        <a href="/index.html#categorias">Explorar categorías</a>
       </div>
     </div>
     <div class="wrap footer-legal">
       <span>All Easy Store • Compra fácil para todos</span>
-      <span><a href="#aviso-privacidad">Aviso de Privacidad</a> · creado por o7digital.com</span>
+      <span><a href="/index.html?page=privacidad">Aviso de Privacidad</a> · creado por o7digital.com</span>
     </div>
   </footer>
 
   <section class="privacy-notice" id="aviso-privacidad">
     <div class="wrap">
       <div class="privacy-panel">
+        <a class="privacy-back" href="/index.html">← Volver a la tienda</a>
         <h2>Aviso de Privacidad</h2>
         <p class="privacy-updated">Última actualización: 2 de agosto de 2026</p>
         <p>
@@ -1311,12 +1342,35 @@
     </div>
   </section>
 
+  <a class="privacy-fab" id="privacyFab" href="/index.html?page=privacidad" aria-label="Abrir aviso de privacidad">
+    <span class="privacy-fab-icon" aria-hidden="true">◇</span>
+    <span id="privacyFabLabel">Aviso de Privacidad</span>
+  </a>
+
   <div class="mobile-sticky">
     <a class="orange" href="#tienda">Ver tienda</a>
     <button type="button">Carrito · <span id="cartCountMobile">0</span></button>
   </div>
 
   <script>
+    const pageParams = new URLSearchParams(window.location.search);
+    const isPrivacyPage = pageParams.get('page') === 'privacidad';
+    const privacyNotice = document.querySelector('#aviso-privacidad');
+    const siteFooter = document.querySelector('footer');
+
+    if (isPrivacyPage) {
+      document.body.classList.add('privacy-view');
+      document.querySelector('main').hidden = true;
+      document.querySelector('#productDetail').hidden = true;
+      document.querySelector('.mobile-sticky').hidden = true;
+      privacyNotice.classList.add('active');
+      siteFooter.before(privacyNotice);
+      document.querySelector('#privacyFab').href = '/index.html';
+      document.querySelector('#privacyFab').setAttribute('aria-label', 'Volver a la tienda');
+      document.querySelector('#privacyFabLabel').textContent = 'Volver a la tienda';
+      document.title = 'Aviso de Privacidad | All Easy Store México';
+    }
+
     const slides = [...document.querySelectorAll('.slide')];
     const dots = [...document.querySelectorAll('.slider-dot')];
     const prevBtn = document.getElementById('prevSlide');
@@ -1581,6 +1635,10 @@
     }
 
     function applyCategoryFilter(slug, options = {}) {
+      if (isPrivacyPage) {
+        window.location.href = `/index.html?category=${encodeURIComponent(slug)}#tienda`;
+        return;
+      }
       activeCategory = slug;
       if (options.clearSearch) searchInput.value = '';
       if (storeProducts.length) {
@@ -1593,6 +1651,7 @@
     }
 
     async function loadStore() {
+      if (isPrivacyPage) return;
       try {
         const response = await fetch(STORE_API);
         if (!response.ok) throw new Error(`WooCommerce respondió ${response.status}`);
@@ -1604,6 +1663,10 @@
           else window.location.replace('/index.html#tienda');
           return;
         }
+        const requestedCategory = pageParams.get('category');
+        if (requestedCategory) activeCategory = requestedCategory;
+        const requestedSearch = pageParams.get('q');
+        if (requestedSearch) searchInput.value = requestedSearch;
         renderCategories();
         renderStore();
       } catch (error) {
@@ -1631,6 +1694,10 @@
 
     document.querySelector('.search').addEventListener('submit', event => {
       event.preventDefault();
+      if (isPrivacyPage) {
+        window.location.href = `/index.html?q=${encodeURIComponent(searchInput.value.trim())}#tienda`;
+        return;
+      }
       closeMenu();
       renderStore();
       document.querySelector('#tienda').scrollIntoView({ behavior: 'smooth' });
