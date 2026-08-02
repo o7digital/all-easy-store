@@ -796,6 +796,46 @@
     .footer-legal { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); font-size: 14px; }
     .footer-legal a { display: inline; margin: 0; }
 
+    .privacy-notice {
+      background: #fffaf2;
+      color: var(--ink);
+      padding: 56px 0 72px;
+      scroll-margin-top: 132px;
+    }
+    .privacy-panel {
+      max-width: 980px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .privacy-panel h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 18px;
+    }
+    .privacy-panel h3 {
+      font-family: "Manrope", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0;
+      margin: 28px 0 8px;
+    }
+    .privacy-panel p,
+    .privacy-panel li {
+      color: #4f5963;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+    .privacy-panel ul {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+    .privacy-updated {
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
     .mobile-sticky {
       display: none;
       position: fixed;
@@ -1184,9 +1224,88 @@
     </div>
     <div class="wrap footer-legal">
       <span>All Easy Store • Compra fácil para todos</span>
-      <span>Aviso de Privacidad: Jorge Armando Lozano Martinez · RFC LOMJ590503C42 · creado por o7digital.com</span>
+      <span><a href="#aviso-privacidad">Aviso de Privacidad</a> · creado por o7digital.com</span>
     </div>
   </footer>
+
+  <section class="privacy-notice" id="aviso-privacidad">
+    <div class="wrap">
+      <div class="privacy-panel">
+        <h2>Aviso de Privacidad</h2>
+        <p class="privacy-updated">Última actualización: 2 de agosto de 2026</p>
+        <p>
+          Jorge Armando Lozano Martinez, con RFC LOMJ590503C42, es el responsable del uso,
+          protección y tratamiento de los datos personales recabados a través del sitio
+          web All Easy Store, disponible en https://www.alleasystore.com/.
+        </p>
+
+        <h3>Datos personales que podemos recabar</h3>
+        <p>
+          Para atender solicitudes, procesar compras, dar seguimiento a pedidos y brindar
+          soporte, podemos recabar datos de identificación y contacto como nombre, teléfono,
+          correo electrónico, domicilio de entrega, datos de facturación, información de
+          pedido, comprobantes de pago y mensajes enviados por formularios, WhatsApp u otros
+          canales de atención publicados en el sitio.
+        </p>
+        <p>
+          All Easy Store no solicita datos personales sensibles. Los datos bancarios o de
+          tarjeta, cuando existan, son tratados por los procesadores de pago correspondientes
+          y no se almacenan directamente en este sitio.
+        </p>
+
+        <h3>Finalidades del tratamiento</h3>
+        <p>Los datos personales se utilizan para las siguientes finalidades:</p>
+        <ul>
+          <li>Identificar y contactar al cliente.</li>
+          <li>Procesar pedidos, pagos, envíos, cambios, devoluciones y aclaraciones.</li>
+          <li>Enviar información relacionada con compras, entregas y atención postventa.</li>
+          <li>Emitir comprobantes o facturas cuando el cliente lo solicite.</li>
+          <li>Responder dudas, solicitudes de soporte y mensajes enviados por el cliente.</li>
+          <li>Cumplir obligaciones legales, fiscales, administrativas y de seguridad.</li>
+        </ul>
+
+        <h3>Transferencias de datos</h3>
+        <p>
+          Los datos personales podrán compartirse únicamente cuando sea necesario para cumplir
+          las finalidades anteriores, por ejemplo con pasarelas de pago, proveedores de
+          logística, servicios de mensajería, plataformas de comercio electrónico, autoridades
+          competentes o asesores contables y fiscales cuando exista una obligación legal.
+        </p>
+
+        <h3>Derechos ARCO</h3>
+        <p>
+          El titular de los datos personales puede solicitar el acceso, rectificación,
+          cancelación u oposición al tratamiento de sus datos personales, así como revocar su
+          consentimiento, enviando una solicitud por los medios de contacto publicados en este
+          sitio. La solicitud deberá incluir nombre completo, medio de contacto para responder,
+          descripción clara del derecho que desea ejercer y, cuando corresponda, documentos que
+          acrediten su identidad o representación legal.
+        </p>
+
+        <h3>Uso de cookies y tecnologías similares</h3>
+        <p>
+          Este sitio puede utilizar cookies y tecnologías similares para funciones esenciales
+          de navegación, carrito, medición, seguridad y mejora de la experiencia de compra. El
+          usuario puede deshabilitar cookies desde la configuración de su navegador, aunque
+          algunas funciones del sitio podrían verse afectadas.
+        </p>
+
+        <h3>Conservación y seguridad</h3>
+        <p>
+          Los datos personales se conservarán durante el tiempo necesario para cumplir las
+          finalidades descritas en este aviso y las obligaciones legales aplicables. Se aplican
+          medidas administrativas, técnicas y físicas razonables para proteger la información
+          contra pérdida, uso indebido, acceso no autorizado, alteración o divulgación.
+        </p>
+
+        <h3>Cambios al aviso de privacidad</h3>
+        <p>
+          Este aviso de privacidad puede modificarse por cambios legales, operativos o de
+          servicios. Cualquier actualización será publicada en esta misma sección del sitio web.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <div class="mobile-sticky">
     <a class="orange" href="#tienda">Ver tienda</a>
