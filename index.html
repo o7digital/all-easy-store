@@ -3,8 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Easy Store México | Hero slider con foto</title>
-  <meta name="description" content="All Easy Store México: tienda online con productos útiles, precios claros y atención cercana. Preview con hero slider fotográfico." />
+  <title>All Easy Store México | Tienda online para hogar, tecnología y mascotas</title>
+  <meta name="description" content="Compra en All Easy Store México productos útiles para hogar, tecnología, belleza, viaje y mascotas con precios claros, pago seguro y atención por WhatsApp." />
+  <link rel="canonical" href="https://www.alleasystore.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="All Easy Store" />
+  <meta property="og:title" content="All Easy Store México | Tienda online para hogar, tecnología y mascotas" />
+  <meta property="og:description" content="Productos útiles para casa, tecnología, belleza, viaje y mascotas con precios claros, pago seguro y atención por WhatsApp." />
+  <meta property="og:url" content="https://www.alleasystore.com/" />
+  <meta property="og:image" content="https://www.alleasystore.com/public/logo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="All Easy Store México | Tienda online" />
+  <meta name="twitter:description" content="Productos útiles con precios claros, pago seguro y atención por WhatsApp en México." />
+  <meta name="twitter:image" content="https://www.alleasystore.com/public/logo.jpeg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "OnlineStore",
+      "name": "All Easy Store",
+      "url": "https://www.alleasystore.com/",
+      "logo": "https://www.alleasystore.com/public/logo.jpeg",
+      "description": "Tienda online en México con productos para hogar, tecnología, belleza, viaje y mascotas.",
+      "areaServed": "MX",
+      "sameAs": []
+    }
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
 
@@ -292,7 +317,7 @@
       letter-spacing: -.055em;
       line-height: 1.02;
     }
-    h1 {
+    h1, .slide-content h2 {
       font-size: clamp(42px, 5.7vw, 76px);
       max-width: 720px;
     }
@@ -899,7 +924,7 @@
         right: 16px;
         bottom: 16px;
       }
-      h1 { font-size: clamp(34px, 11vw, 52px); }
+      h1, .slide-content h2 { font-size: clamp(34px, 11vw, 52px); }
     }
   </style>
 </head>
@@ -907,7 +932,7 @@
 <body>
   <div class="top-message">
     <div class="wrap">
-      <div><strong>Ofertas de temporada</strong> · Productos útiles para casa, trabajo y viaje</div>
+      <div><strong>All Easy Store</strong> · Productos útiles para casa, trabajo y viaje</div>
       <span>Pago seguro · Atención por WhatsApp · Precios en MXN</span>
     </div>
   </div>
@@ -915,12 +940,12 @@
   <header class="header">
     <div class="wrap header-main">
       <a class="brand" href="#">
-        <img class="brand-logo header-logo" src="public/logo.jpeg" alt="" aria-hidden="true" />
+        <img class="brand-logo header-logo" src="public/logo.jpeg" alt="All Easy Store" />
         <span>ALL EASY STORE</span>
       </a>
 
       <form class="search">
-        <input id="search" type="search" placeholder="Buscar productos, categorías o promociones" />
+        <input id="search" type="search" placeholder="Buscar productos o categorías" />
         <button type="submit" aria-label="Buscar">↵</button>
       </form>
 
@@ -935,7 +960,6 @@
 
     <nav class="navline" id="primaryNav">
       <div class="wrap">
-        <a class="hot" href="#ofertas">Ofertas</a>
         <a href="#tienda">Tienda</a>
         <a href="#categorias">Hogar</a>
         <a href="#categorias">Tecnología</a>
@@ -988,7 +1012,7 @@
                   Una tienda moderna, cercana y confiable para comprar desde el celular.
                 </p>
                 <div class="hero-buttons">
-                  <a class="btn orange" href="#ofertas">Ver ofertas de hoy</a>
+                  <a class="btn orange" href="#tienda">Ver productos</a>
                   <a class="btn white" href="#categorias">Explorar categorías</a>
                 </div>
                 <div class="hero-proof">
@@ -1002,16 +1026,16 @@
             <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1400&q=80');">
               <div class="slide-content">
                 <div class="label">Hogar y tecnología</div>
-                <h1>Ofertas que sí se entienden desde el primer vistazo.</h1>
+                <h2>Productos claros desde el primer vistazo.</h2>
                 <p class="lead">
-                  Precio antes y ahora, beneficios visibles y una experiencia mucho más cercana que una tienda de lujo fría.
+                  Precios claros, beneficios visibles y una experiencia mucho más cercana que una tienda de lujo fría.
                 </p>
                 <div class="hero-buttons">
-                  <a class="btn orange" href="#ofertas">Comprar ahora</a>
+                  <a class="btn orange" href="#tienda">Comprar ahora</a>
                   <a class="btn white" href="#confianza">Ver beneficios</a>
                 </div>
                 <div class="hero-proof">
-                  <div class="proof-item"><b>Promo</b><span>Descuentos visibles</span></div>
+                  <div class="proof-item"><b>Claro</b><span>Información visible</span></div>
                   <div class="proof-item"><b>Seguro</b><span>Checkout confiable</span></div>
                   <div class="proof-item"><b>Rápido</b><span>Menos fricción</span></div>
                 </div>
@@ -1021,12 +1045,12 @@
             <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=80');">
               <div class="slide-content">
                 <div class="label">Compra con confianza</div>
-                <h1>Una tienda más humana, moderna y lista para vender.</h1>
+                <h2>Una tienda más humana, moderna y lista para vender.</h2>
                 <p class="lead">
                   Diseño accesible, visual fuerte y atención por WhatsApp visible para cerrar mejor con público amplio en México.
                 </p>
                 <div class="hero-buttons">
-                  <a class="btn orange" href="#ofertas">Ver productos</a>
+                  <a class="btn orange" href="#tienda">Ver productos</a>
                   <a class="btn white" href="https://wa.me/525500000000" target="_blank" rel="noreferrer">Hablar por WhatsApp</a>
                 </div>
                 <div class="hero-proof">
@@ -1063,7 +1087,7 @@
               Menos “galería de lujo”, más tienda online confiable. El cliente entiende rápido qué puede comprar.
             </p>
           </div>
-          <a class="view-all" href="#ofertas">Ver ofertas →</a>
+          <a class="view-all" href="#tienda">Ver productos →</a>
         </div>
 
         <div class="category-row">
@@ -1097,11 +1121,6 @@
             <b>Mascotas</b>
             <span>Cuidado y accesorios</span>
           </article>
-          <article class="category">
-            <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80');"></div>
-            <b>Ofertas</b>
-            <span>Promos de temporada</span>
-          </article>
         </div>
       </div>
     </section>
@@ -1131,117 +1150,6 @@
       </div>
     </section>
 
-    <section class="section" id="ofertas">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2>Ofertas destacadas</h2>
-            <p class="section-text">
-              Produits avec vraies photos placeholder dans un style plus réaliste pour la présentation client.
-            </p>
-          </div>
-        </div>
-
-        <div class="product-grid">
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">-18%</span>
-            </div>
-            <div class="product-info">
-              <h3>Proyector Mini HD para casa</h3>
-              <div class="meta"><span class="stars">★★★★★</span><span>Envío rastreable</span></div>
-              <div class="price-line"><span class="price">$699</span><span class="old">$849</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Top venta</span>
-            </div>
-            <div class="product-info">
-              <h3>Audífonos Bluetooth compactos</h3>
-              <div class="meta"><span class="stars">★★★★★</span><span>Batería larga</span></div>
-              <div class="price-line"><span class="price">$299</span><span class="old">$399</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Oferta</span>
-            </div>
-            <div class="product-info">
-              <h3>Licuadora portátil USB</h3>
-              <div class="meta"><span class="stars">★★★★☆</span><span>Uso diario</span></div>
-              <div class="price-line"><span class="price">$389</span><span class="old">$479</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Nuevo</span>
-            </div>
-            <div class="product-info">
-              <h3>Lámpara LED recargable</h3>
-              <div class="meta"><span class="stars">★★★★☆</span><span>Casa y oficina</span></div>
-              <div class="price-line"><span class="price">$219</span><span class="old">$299</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Práctico</span>
-            </div>
-            <div class="product-info">
-              <h3>Soporte magnético para auto</h3>
-              <div class="meta"><span class="stars">★★★★★</span><span>Instalación fácil</span></div>
-              <div class="price-line"><span class="price">$179</span><span class="old">$249</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">-22%</span>
-            </div>
-            <div class="product-info">
-              <h3>Cepillo alisador compacto</h3>
-              <div class="meta"><span class="stars">★★★★☆</span><span>Cuidado personal</span></div>
-              <div class="price-line"><span class="price">$459</span><span class="old">$589</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Nuevo</span>
-            </div>
-            <div class="product-info">
-              <h3>Bocina Bluetooth compacta</h3>
-              <div class="meta"><span class="stars">★★★★★</span><span>Sonido portátil</span></div>
-              <div class="price-line"><span class="price">$349</span><span class="old">$449</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="image-box" style="background-image:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80');">
-              <span class="discount">Hogar</span>
-            </div>
-            <div class="product-info">
-              <h3>Organizador plegable de cocina</h3>
-              <div class="meta"><span class="stars">★★★★☆</span><span>Ahorra espacio</span></div>
-              <div class="price-line"><span class="price">$249</span><span class="old">$329</span></div>
-              <button class="buy">Agregar al carrito</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer id="confianza">
@@ -1262,7 +1170,7 @@
         <h4>Explorar</h4>
         <a href="#">Inicio</a>
         <a href="#tienda">Todos los productos</a>
-        <a href="#ofertas">Ofertas</a>
+        <a href="#tienda">Tienda</a>
         <a href="#categorias">Categorías</a>
         <a href="#mascotas">Mascotas</a>
       </div>
@@ -1270,18 +1178,18 @@
         <h4>Compra</h4>
         <p>Pago seguro y precios sincronizados con WooCommerce.</p>
         <a href="#tienda">Ver productos disponibles</a>
-        <a href="#ofertas">Ofertas destacadas</a>
+        <a href="#tienda">Ver tienda</a>
         <a href="#categorias">Explorar categorías</a>
       </div>
     </div>
     <div class="wrap footer-legal">
       <span>All Easy Store • Compra fácil para todos</span>
-      <span><a href="#">Aviso de Privacidad</a> · creado por o7digital.com</span>
+      <span>Aviso de Privacidad: Jorge Armando Lozano Martinez · RFC LOMJ590503C42 · creado por o7digital.com</span>
     </div>
   </footer>
 
   <div class="mobile-sticky">
-    <a class="orange" href="#ofertas">Ver ofertas</a>
+    <a class="orange" href="#tienda">Ver tienda</a>
     <button type="button">Carrito · <span id="cartCountMobile">0</span></button>
   </div>
 
