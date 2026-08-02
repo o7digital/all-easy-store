@@ -460,6 +460,10 @@
       transform: translateY(-4px);
       border-color: rgba(244,123,32,.55);
     }
+    .category:focus-visible {
+      outline: 3px solid rgba(244,123,32,.35);
+      outline-offset: 3px;
+    }
     .category-visual {
       height: 82px;
       border-radius: 17px;
@@ -1000,12 +1004,12 @@
 
     <nav class="navline" id="primaryNav">
       <div class="wrap">
-        <a href="#tienda">Tienda</a>
-        <a href="#categorias">Hogar</a>
-        <a href="#categorias">Tecnología</a>
-        <a href="#categorias">Belleza</a>
-        <a href="#categorias">Auto y viaje</a>
-        <a href="#mascotas">Mascotas</a>
+        <a href="#tienda" data-category-filter="all">Tienda</a>
+        <a href="#tienda" data-category-filter="home-products">Hogar</a>
+        <a href="#tienda" data-category-filter="electronics">Tecnología</a>
+        <a href="#tienda" data-category-filter="women-products">Belleza</a>
+        <a href="#tienda" data-category-filter="bike">Auto y viaje</a>
+        <a href="#tienda" data-category-filter="pets-accesories">Mascotas</a>
         <a href="#confianza">Envíos</a>
         <a href="#confianza">Pago seguro</a>
         <div class="mobile-menu-actions">
@@ -1127,36 +1131,36 @@
               Menos “galería de lujo”, más tienda online confiable. El cliente entiende rápido qué puede comprar.
             </p>
           </div>
-          <a class="view-all" href="#tienda">Ver productos →</a>
+          <a class="view-all" href="#tienda" data-category-filter="all">Ver productos →</a>
         </div>
 
         <div class="category-row">
-          <article class="category active">
+          <article class="category active" role="button" tabindex="0" data-category-filter="all">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Todo</b>
             <span>Los más buscados</span>
           </article>
-          <article class="category">
+          <article class="category" role="button" tabindex="0" data-category-filter="home-products">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Hogar</b>
             <span>Cocina, orden, limpieza</span>
           </article>
-          <article class="category">
+          <article class="category" role="button" tabindex="0" data-category-filter="electronics">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Tecnología</b>
             <span>Gadgets y accesorios</span>
           </article>
-          <article class="category">
+          <article class="category" role="button" tabindex="0" data-category-filter="women-products">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Belleza</b>
             <span>Cuidado personal</span>
           </article>
-          <article class="category">
+          <article class="category" role="button" tabindex="0" data-category-filter="bike">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Auto y viaje</b>
             <span>Accesorios prácticos</span>
           </article>
-          <article class="category" id="mascotas">
+          <article class="category" id="mascotas" role="button" tabindex="0" data-category-filter="pets-accesories">
             <div class="category-visual" style="background-image:url('https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=80');"></div>
             <b>Mascotas</b>
             <span>Cuidado y accesorios</span>
@@ -1398,6 +1402,8 @@
     const shopCategories = document.querySelector('#shopCategories');
     const shopSort = document.querySelector('#shopSort');
     const searchInput = document.querySelector('#search');
+    const categoryFilterControls = [...document.querySelectorAll('[data-category-filter]')];
+    const featuredCategoryCards = [...document.querySelectorAll('.category[data-category-filter]')];
     let storeProducts = [];
     let activeCategory = 'all';
 
@@ -1561,12 +1567,29 @@
         button.className = `shop-chip${slug === activeCategory ? ' active' : ''}`;
         button.textContent = `${item.name} (${item.count})`;
         button.addEventListener('click', () => {
-          activeCategory = slug;
-          renderCategories();
-          renderStore();
+          applyCategoryFilter(slug);
         });
         return button;
       }));
+      updateFeaturedCategoryState();
+    }
+
+    function updateFeaturedCategoryState() {
+      featuredCategoryCards.forEach(card => {
+        card.classList.toggle('active', card.dataset.categoryFilter === activeCategory);
+      });
+    }
+
+    function applyCategoryFilter(slug, options = {}) {
+      activeCategory = slug;
+      if (options.clearSearch) searchInput.value = '';
+      if (storeProducts.length) {
+        renderCategories();
+        renderStore();
+      }
+      updateFeaturedCategoryState();
+      closeMenu();
+      document.querySelector('#tienda').scrollIntoView({ behavior: 'smooth' });
     }
 
     async function loadStore() {
@@ -1592,6 +1615,18 @@
 
     shopSort.addEventListener('change', renderStore);
     searchInput.addEventListener('input', renderStore);
+    categoryFilterControls.forEach(control => {
+      control.addEventListener('click', event => {
+        event.preventDefault();
+        applyCategoryFilter(control.dataset.categoryFilter, { clearSearch: true });
+      });
+      control.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          applyCategoryFilter(control.dataset.categoryFilter, { clearSearch: true });
+        }
+      });
+    });
     loadStore();
 
     document.querySelector('.search').addEventListener('submit', event => {
