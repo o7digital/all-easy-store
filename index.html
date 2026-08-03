@@ -692,11 +692,14 @@
     .detail-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 24px 0; }
     .detail-option b { display: block; margin-bottom: 10px; }
     .detail-values { display: flex; flex-wrap: wrap; gap: 8px; }
-    .detail-value { padding: 10px 13px; border: 1px solid #ddd; background: #fff; font-weight: 750; }
+    .detail-value { padding: 10px 13px; border: 1px solid #ddd; background: #fff; color: #202020; font-weight: 750; cursor: pointer; }
+    .detail-value:hover { border-color: #202020; }
+    .detail-value.active { border-color: #202020; background: #202020; color: #fff; }
+    .detail-feedback { min-height: 22px; margin: -10px 0 0; color: #b04424; font-size: 14px; font-weight: 750; }
     .detail-actions { display: flex; gap: 16px; margin-top: 30px; }
     .detail-actions button, .detail-actions a { min-height: 54px; padding: 0 28px; border: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; cursor: pointer; }
     .detail-add { background: #202020; color: #fff; }
-    .detail-whatsapp { background: var(--orange); color: #fff; }
+    .detail-add:disabled { cursor: not-allowed; opacity: .45; }
 
     .trust-grid {
       display: grid;
@@ -1033,7 +1036,7 @@
       </form>
 
       <div class="actions">
-        <button class="action primary" type="button">Carrito · <span id="cartCount">0</span></button>
+        <a class="action primary" href="https://tienda.alleasystore.com/carrito/">Carrito</a>
       </div>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
@@ -1050,7 +1053,7 @@
         <a href="#tienda" data-category-filter="bike">Auto y viaje</a>
         <a href="#tienda" data-category-filter="pets-accesories">Mascotas</a>
         <div class="mobile-menu-actions">
-          <button class="action primary" type="button">Carrito · <span id="cartCountMenu">0</span></button>
+          <a class="action primary" href="https://tienda.alleasystore.com/carrito/">Carrito</a>
         </div>
       </div>
     </nav>
@@ -1070,9 +1073,9 @@
           <p class="detail-description" id="detailDescription"></p>
           <div class="detail-price" id="detailPrice"></div>
           <div class="detail-options" id="detailOptions"></div>
+          <p class="detail-feedback" id="detailFeedback" aria-live="polite"></p>
           <div class="detail-actions">
             <button class="detail-add" id="detailAdd" type="button">Agregar al carrito</button>
-            <a class="detail-whatsapp" id="detailWhatsapp" target="_blank" rel="noreferrer">Comprar por WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1352,7 +1355,7 @@
 
   <div class="mobile-sticky">
     <a class="orange" href="#tienda">Ver tienda</a>
-    <button type="button">Carrito · <span id="cartCountMobile">0</span></button>
+    <a href="https://tienda.alleasystore.com/carrito/">Carrito</a>
   </div>
 
   <script>
@@ -1415,22 +1418,6 @@
 
     showSlide(0);
     startAutoPlay();
-
-    const cartCount = document.querySelector('#cartCount');
-    const cartCountMobile = document.querySelector('#cartCountMobile');
-    const cartCountMenu = document.querySelector('#cartCountMenu');
-    let cart = 0;
-    document.querySelectorAll('.buy').forEach(button => {
-      button.addEventListener('click', () => {
-        cart += 1;
-        cartCount.textContent = cart;
-        cartCountMobile.textContent = cart;
-        cartCountMenu.textContent = cart;
-        const old = button.textContent;
-        button.textContent = 'Agregado';
-        setTimeout(() => button.textContent = old, 900);
-      });
-    });
 
     function closeMenu() {
       menuToggle.classList.remove('open');
@@ -1551,6 +1538,10 @@
       if (product.images[0]) mainImage.style.backgroundImage = `url("${product.images[0].src}")`;
 
       const options = document.querySelector('#detailOptions');
+      const addButton = document.querySelector('#detailAdd');
+      const feedback = document.querySelector('#detailFeedback');
+      const selectedAttributes = {};
+      const variationAttributes = product.attributes.filter(attribute => attribute.has_variations);
       options.replaceChildren();
       product.attributes.slice(0, 4).forEach(attribute => {
         const group = document.createElement('div');
@@ -1560,24 +1551,37 @@
         const values = document.createElement('div');
         values.className = 'detail-values';
         attribute.terms.slice(0, 12).forEach(term => {
-          const value = document.createElement('span');
+          const value = document.createElement('button');
+          value.type = 'button';
           value.className = 'detail-value';
           value.textContent = term.name;
+          value.addEventListener('click', () => {
+            selectedAttributes[attribute.name] = term.name;
+            values.querySelectorAll('.detail-value').forEach(button => button.classList.remove('active'));
+            value.classList.add('active');
+            feedback.textContent = '';
+            addButton.disabled = variationAttributes.some(item => !selectedAttributes[item.name]);
+          });
           values.append(value);
         });
         group.append(label, values);
         options.append(group);
       });
 
-      document.querySelector('#detailAdd').addEventListener('click', () => {
-        cart += 1;
-        cartCount.textContent = cart;
-        cartCountMobile.textContent = cart;
-        cartCountMenu.textContent = cart;
-        document.querySelector('#detailAdd').textContent = 'Agregado al carrito';
+      addButton.disabled = variationAttributes.length > 0;
+      addButton.addEventListener('click', () => {
+        const variation = product.variations.find(item => item.attributes.every(attribute => (
+          selectedAttributes[attribute.name] === attribute.value
+        )));
+        const productId = variation?.id || (variationAttributes.length === 0 ? product.id : null);
+        if (!productId) {
+          feedback.textContent = 'Selecciona todas las opciones antes de agregar el producto.';
+          return;
+        }
+        addButton.disabled = true;
+        addButton.textContent = 'Abriendo carrito…';
+        window.location.href = `https://tienda.alleasystore.com/carrito/?add-to-cart=${productId}&quantity=1`;
       });
-      const message = encodeURIComponent(`Hola, quiero comprar: ${product.name} (${formatPrice(product)} MXN)`);
-      document.querySelector('#detailWhatsapp').href = `https://wa.me/525500000000?text=${message}`;
     }
 
     function renderStore() {
