@@ -50,7 +50,10 @@ function refreshCounts(){
 const banners = [
  [tr('Selección All Easy','All Easy selection'),tr('Tu mundo,','Your world,'),tr('a tu ritmo','at your pace'),tr('Tecnología, moda y hogar para disfrutar más de cada día.','Technology, fashion and home essentials to enjoy every day.'),tr('Explorar productos','Explore products'),-1,2418],
  [tr('Hogar','Home & living'),tr('Tu espacio,','Your space,'),tr('tu calma','your calm'),tr('Pequeños detalles para hacer más acogedor tu rincón favorito.','Little details to make your favorite space feel more like home.'),tr('Explorar hogar','Explore home'),1,2145],
- [tr('Movilidad','Mobility'),tr('La ciudad,','The city,'),tr('a tu paso','at your pace'),tr('Bicicletas y scooters para descubrir nuevas rutas.','Bikes and scooters for discovering new routes.'),tr('Ver movilidad','Explore mobility'),3,1490]
+ [tr('Movilidad','Mobility'),tr('La ciudad,','The city,'),tr('a tu paso','at your pace'),tr('Bicicletas y scooters para descubrir nuevas rutas.','Bikes and scooters for discovering new routes.'),tr('Ver movilidad','Explore mobility'),3,1490],
+ [tr('Moda','Fashion'),tr('Tu estilo,','Your style,'),tr('tu esencia','your way'),tr('Prendas cómodas y versátiles que te acompañan todos los días.','Comfortable, versatile pieces for every day.'),tr('Explorar moda','Explore fashion'),2,3867],
+ [tr('Mascotas','Pets'),tr('Juntos,','Better'),tr('más felices','together'),tr('Comodidad, juegos y mucho cariño para tus mejores amigos.','Comfort, play and plenty of love for your best friends.'),tr('Explorar mascotas','Explore pets'),4,500],
+ [tr('Tecnología','Technology'),tr('Siempre','Always'),tr('conectado','connected'),tr('Descubre dispositivos que hacen más fácil tu día a día.','Discover smart devices that make everyday life easier.'),tr('Explorar tecnología','Explore technology'),0,3623]
 ];
 function setSlide(n){
  banner=(n+banners.length)%banners.length;
@@ -339,7 +342,7 @@ if(privacy){
  document.title=tr('Aviso de Privacidad | All Easy Store México','Privacy notice | All Easy Store Mexico');
  $('footer a[href="#categorias"]').href=localizedURL('/index.html#categorias');
 }
-const firstSlide={hogar:1,movilidad:2}[params.get('portada')];
+const firstSlide={hogar:1,movilidad:2,moda:3,mascotas:4,tecnologia:5}[params.get('portada')];
 setSlide(Number.isInteger(firstSlide)?firstSlide:0);
 loadCatalog();
 if(!privacy&&Store.validId(params.get('product')))showProduct(Number(params.get('product')));

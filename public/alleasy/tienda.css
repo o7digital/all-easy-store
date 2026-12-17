@@ -286,10 +286,16 @@ h2{font-size:1.29rem}.under{font-size:.815rem}.meta .money small{display:none}.c
   #campaign{--sky:#cddbea;background:var(--sky)}
   #campaign[data-slide="1"]{--sky:#e8d2bb}
   #campaign[data-slide="2"]{--sky:#c2d4df}
+  #campaign[data-slide="3"]{--sky:#edc7b3}
+  #campaign[data-slide="4"]{--sky:#d2d6b7}
+  #campaign[data-slide="5"]{--sky:#c9dce8}
   .hero{height:clamp(510px,123vw,608px)}
   .lead{padding:33px 0 0;width:100%}
   #photos img,#photos>img{height:min(86vw,390px);inset:auto 0 0;object-position:82% 50%;mask-image:linear-gradient(to bottom,transparent,#000 16%)}
   #photos>img{object-position:75% 50%;height:min(74vw,338px)}
+  #campaign[data-slide="3"] #photos>img.show{object-position:88% 50%}
+  #campaign[data-slide="4"] #photos>img.show{object-position:100% 50%}
+  #campaign[data-slide="5"] #photos>img.show{object-position:82% 50%}
   #photos:after,#campaign:not([data-slide="0"]) #photos:after{background:linear-gradient(160deg,#ffffffe0 0%,#ffffff26 42%,transparent 59%)}
   .lead p{max-width:17em;font-size:1rem;text-wrap:balance;line-height:1.33}
   .lead .cta{margin-top:18px;padding:0 21px;min-height:45px;box-shadow:0 2px 8px #13223a0a}
