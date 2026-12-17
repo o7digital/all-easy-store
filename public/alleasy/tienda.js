@@ -42,11 +42,11 @@ function adapt(p){
 const matches=(p,q)=>tidy(q).split(/\s+/).every(word=>p.search.includes(word));
 function thumb(p,large=false){
  const img=p.images?.[0]||{},url=Store.imageURL(large?img.src:img.thumbnail)||Store.imageURL(img.src);
- return `<img loading="${large?'eager':'lazy'}" src="${esc(url||assets+'logo.svg')}" alt="">`;
+ return `<img loading="${large?'eager':'lazy'}" src="${esc(url||assets+'brand-icon.png')}" alt="">`;
 }
 document.addEventListener('error',e=>{
  const img=e.target;
- if(img instanceof HTMLImageElement&&!img.src.endsWith('/logo.svg'))img.src=assets+'logo.svg';
+ if(img instanceof HTMLImageElement&&!img.src.endsWith('/brand-icon.png'))img.src=assets+'brand-icon.png';
 },true);
 const priceTag=p=>'<span class="money">'+esc(Store.priceText(p))+'</span>';
 function refreshCounts(){
