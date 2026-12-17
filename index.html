@@ -111,13 +111,20 @@
 </section>
 <section id="tienda" class="wrap" aria-label="Productos">
   <div class="sectionHeading">
-    <h2 id="catalogHeading">Selección de la tienda</h2>
-    <label class="sort"><select aria-label="Ordenar productos" id="order"><option value="all">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="name">Nombre A–Z</option></select><svg><use href="#down"/></svg></label>
+    <h2 id="catalogHeading">Todos los productos</h2>
   </div>
-  <div id="filters" aria-label="Filtrar por categoría"></div>
+  <div class="catalogToolbar">
+    <div class="categoryFilter">
+      <span class="filterLabel" id="categoryFilterLabel">Filtrar por categoría</span>
+      <div id="filters" role="group" aria-labelledby="categoryFilterLabel"></div>
+    </div>
+    <label class="sort">
+      <span class="filterLabel">Ordenar por</span>
+      <span class="sortControl"><select id="order"><option value="all">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="name">Nombre A–Z</option></select><svg><use href="#down"/></svg></span>
+    </label>
+  </div>
   <div id="notice" aria-live="polite">Cargando productos…</div>
-  <div id="grid" aria-live="polite"></div>
-  <button id="more" hidden class="cta outline">Ver más productos</button>
+  <div id="grid"></div>
 </section>
 <div class="benefits"><div class="wrap">
   <div><svg><use href="#truck"/></svg>Envíos en México</div>

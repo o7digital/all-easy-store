@@ -14,7 +14,7 @@ function plain(value) {
 const panel=$('#sheet'),content=$('#bodyPanel');
 const params=new URLSearchParams(location.search),privacy=params.get('page')==='privacidad';
 let state='loading',products=[],catalogById=new Map(),banner=0,cat=-1,categorySlug='',filterText=params.get('q')||'';
-let panelState='',lastQuery='',lastPanel='',serial=0,limit=12,selection=null,focused=0;
+let panelState='',lastQuery='',lastPanel='',serial=0,selection=null,focused=0;
 const favKey='alleasy.woo.wishes.v1';
 let saved;try{saved=JSON.parse(localStorage.getItem(favKey))}catch{}
 const wished=new Set((Array.isArray(saved)?saved:[]).filter(Store.validId).map(Number));
@@ -91,7 +91,7 @@ $('#campaign').addEventListener('touchend',e=>{
  start=null;
 },{passive:true});
 $('.catList').innerHTML=cats.map((label,i)=>`<button class="category" data-cat="${i}"><img src="/public/alleasy/a/c${i}.webp" alt="">${label}</button>`).join('');
-$('#filters').innerHTML=['Todo',...cats].map((label,i)=>`<button data-cat="${i-1}">${label}</button>`).join('');
+$('#filters').innerHTML=['Todos',...cats].map((label,i)=>`<button data-cat="${i-1}">${label}<span class="filterCount" hidden></span></button>`).join('');
 
 function grid(){
  const chosen=products.filter(p=>(cat<0||p.groups.includes(cat))&&(!categorySlug||(p.categories||[]).some(c=>c.slug===categorySlug))&&matches(p,filterText));
@@ -101,13 +101,18 @@ function grid(){
     return m===null?Number(n!==null):n===null?-1:(m-n)*(order==='asc'?1:-1);
  });
  if(order==='name')chosen.sort((a,b)=>a.label.localeCompare(b.label,'es'));
- $('#catalogHeading').textContent=filterText?'Resultados de búsqueda':categorySlug?(plain(chosen[0]?.categories?.find(c=>c.slug===categorySlug)?.name)||'Productos'):cat<0?'Selección de la tienda':cats[cat];
- $$('#filters button').forEach(btn=>btn.setAttribute('aria-pressed',!categorySlug&&Number(btn.dataset.cat)===cat));
+ $('#catalogHeading').textContent=filterText?'Resultados de búsqueda':categorySlug?(plain(chosen[0]?.categories?.find(c=>c.slug===categorySlug)?.name)||'Productos'):cat<0?'Todos los productos':cats[cat];
+ $$('#filters button').forEach(btn=>{
+   const group=Number(btn.dataset.cat),count=btn.querySelector('.filterCount');
+   btn.setAttribute('aria-pressed',!categorySlug&&group===cat);
+   count.hidden=state!=='ok';
+   count.textContent=group<0?products.length:products.filter(p=>p.groups.includes(group)).length;
+ });
  $('nav a:first-child').classList.toggle('here',cat===-1);
  $$('nav [data-cat]').forEach(a=>a.classList.toggle('here',Number(a.dataset.cat)===cat));
- $('#more').hidden=chosen.length<=limit;
- $('#notice').innerHTML=state==='loading'?'Cargando productos…':state==='error'?'No se pudo cargar el catálogo. <button class="under" data-reload>Reintentar</button> · <a class="under" href="'+Store.host+'/tienda/">Abrir la tienda</a>':!chosen.length?'No encontramos productos. <button class="under" data-cat="-1">Ver todo</button>':filterText?'Resultados para «'+esc(filterText)+'» · <button class="under" data-cat="-1">Limpiar búsqueda</button>':'';
- $('#grid').innerHTML=chosen.slice(0,limit).map(p=>`
+ const resultCount=chosen.length+(chosen.length===1?' producto':' productos');
+ $('#notice').innerHTML=state==='loading'?'Cargando productos…':state==='error'?'No se pudo cargar el catálogo. <button class="under" data-reload>Reintentar</button> · <a class="under" href="'+Store.host+'/tienda/">Abrir la tienda</a>':!chosen.length?'No encontramos productos. <button class="under" data-cat="-1">Ver todo</button>':filterText?resultCount+' para «'+esc(filterText)+'» · <button class="under" data-cat="-1">Limpiar búsqueda</button>':resultCount;
+ $('#grid').innerHTML=chosen.map(p=>`
  <article class="tile">
   <a class="viewProduct" href="/index.html?product=${p.id}" data-open="${p.id}">
     <span class="visual">${thumb(p)}</span>
@@ -125,17 +130,11 @@ function toCategory(n){
  const link='/index.html'+(n>=0?'?category='+encodeURIComponent(Store.slugs[n]):'')+'#tienda';
  if(privacy){location.assign(link);return}
  if(panel.open)panel.close();
- cat=n;categorySlug='';filterText='';limit=12;grid();
+ cat=n;categorySlug='';filterText='';grid();
  history.replaceState(null,'',link);
  $('#tienda').scrollIntoView({block:'start'});
- const el=$('#filters [aria-pressed=true]');
- if(el)$('#filters').scrollLeft=el.offsetLeft-$('#filters').offsetLeft-12;
 }
-$('#order').onchange=()=>{limit=12;grid()};
-$('#more').onclick=()=>{
- const next=limit;limit+=12;grid();
- $$('.viewProduct')[next]?.focus({preventScroll:true});
-};
+$('#order').onchange=grid;
 function openPanel(type,title,body){
  serial++;panelState=type;
  $('#panelTitle').textContent=title;
