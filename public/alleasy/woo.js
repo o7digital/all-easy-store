@@ -38,11 +38,11 @@ const Store = (()=>{
    const n=Number(price.price);
    return n>0&&Number.isSafeInteger(n)?n/10**places:null;
  }
- function priceText(p){
+ function priceText(p,language='es'){
    const n=amount(p);
-   if(n===null)return 'Consultar precio';
-   const str=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n);
-   return (p.type==='variable'||(p.type!=='variation'&&p.has_options)?'Desde ':'')+str+' MXN';
+   if(n===null)return language==='en'?'Check price':'Consultar precio';
+   const str=new Intl.NumberFormat(language==='en'?'en-US':'es-MX',{style:'currency',currency:'MXN',currencyDisplay:'narrowSymbol'}).format(n);
+   return (p.type==='variable'||(p.type!=='variation'&&p.has_options)?(language==='en'?'From ':'Desde '):'')+str+' MXN';
  }
  function purchasable(p){
    return validId(p?.id)&&p.is_in_stock===true&&p.is_purchasable===true&&
